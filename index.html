@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GH Radar — rising GitHub projects</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --border: #2a3140;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #2f81f7;
+    --accent-2: #238636;
+    --star: #e3b341;
+    --danger: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    padding: 24px 20px 8px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin: 12px 0 8px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .field input[type="text"], .field input[type="number"] {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    width: 110px;
+  }
+  .field input.wide { width: 180px; }
+
+  .seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button {
+    background: transparent; color: var(--muted); border: none; padding: 8px 16px;
+    font-size: 14px; cursor: pointer;
+  }
+  .seg button.active { background: var(--accent); color: #fff; }
+
+  button.btn {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--panel-2);
+  }
+  button.btn.primary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+  button.btn:disabled { opacity: .5; cursor: default; }
+
+  .status { font-size: 13px; color: var(--muted); margin: 10px 2px; min-height: 18px; }
+  .status.error { color: var(--danger); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card a.name { color: var(--accent); font-weight: 600; font-size: 15px; text-decoration: none; word-break: break-word; }
+  .card a.name:hover { text-decoration: underline; }
+  .desc { color: var(--text); font-size: 13.5px; flex: 1; }
+  .desc.empty { color: var(--muted); font-style: italic; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); }
+  .meta .star { color: var(--star); }
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; font-size: 11px; color: var(--accent); }
+
+  .footer-actions { display: flex; justify-content: center; margin: 24px 0 0; }
+  details.help { margin: 8px 2px 0; color: var(--muted); font-size: 13px; }
+  details.help summary { cursor: pointer; }
+  details.help code { background: var(--panel-2); padding: 1px 5px; border-radius: 5px; }
+  .tokenrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GH Radar</h1>
+  <p class="sub">Rising GitHub projects that have not hit the front-page trending list yet. Newly created repos that already cleared a star threshold inside the window.</p>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="field">
+      <label>Window</label>
+      <div class="seg" id="windowSeg">
+        <button data-mode="daily" class="active">Daily</button>
+        <button data-mode="weekly">Weekly</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Min stars</label>
+      <input type="number" id="minStars" min="0" value="10" />
+    </div>
+    <div class="field">
+      <label>Max stars (cap)</label>
+      <input type="number" id="maxStars" min="0" value="500" />
+    </div>
+    <div class="field">
+      <label>Language (optional)</label>
+      <input type="text" id="lang" class="wide" placeholder="e.g. rust, python" />
+    </div>
+    <button class="btn primary" id="refreshBtn">Refresh</button>
+  </div>
+
+  <div class="tokenrow">
+    <div class="field" style="flex:1; max-width:420px;">
+      <label>GitHub token (optional, raises rate limit, stored locally)</label>
+      <input type="text" id="token" class="wide" style="width:100%" placeholder="ghp_..." />
+    </div>
+  </div>
+
+  <details class="help">
+    <summary>How "trending" is measured here</summary>
+    <p>Pure star count surfaces the already-famous. The signal for "rising but under-exposed" is stars gained recently, which the GitHub API cannot query directly. The reliable proxy: repos <strong>created inside the window</strong> that already passed a star threshold. The max-stars cap is what keeps the list below the front-page trending repos. Query used: <code>created:&gt;=DATE stars:MIN..MAX sort:stars</code>. There is no ranking; every card simply passed the threshold.</p>
+  </details>
+
+  <div class="status" id="status"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="footer-actions">
+    <button class="btn" id="moreBtn" style="display:none;">Load more</button>
+  </div>
+</div>
+
+<script>
+const API = "https://api.github.com/search/repositories";
+const PER_PAGE = 30;
+const MAX_RESULTS = 1000; // GitHub Search API hard cap
+
+const els = {
+  windowSeg: document.getElementById("windowSeg"),
+  minStars: document.getElementById("minStars"),
+  maxStars: document.getElementById("maxStars"),
+  lang: document.getElementById("lang"),
+  token: document.getElementById("token"),
+  refreshBtn: document.getElementById("refreshBtn"),
+  moreBtn: document.getElementById("moreBtn"),
+  status: document.getElementById("status"),
+  grid: document.getElementById("grid"),
+};
+
+let mode = "daily";
+let page = 1;
+let totalCount = 0;
+const seen = new Set(); // dedupe repo ids across pages
+
+// per-mode default thresholds
+const DEFAULTS = {
+  daily:  { min: 10, max: 500 },
+  weekly: { min: 50, max: 2000 },
+};
+
+// restore token
+els.token.value = localStorage.getItem("ghr_token") || "";
+els.token.addEventListener("change", () => localStorage.setItem("ghr_token", els.token.value.trim()));
+
+// window toggle
+els.windowSeg.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.mode === mode) return;
+    mode = btn.dataset.mode;
+    els.windowSeg.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+    els.minStars.value = DEFAULTS[mode].min;
+    els.maxStars.value = DEFAULTS[mode].max;
+    refresh();
+  });
+});
+
+els.refreshBtn.addEventListener("click", refresh);
+els.moreBtn.addEventListener("click", () => loadPage(false));
+
+function windowStartDate() {
+  const days = mode === "daily" ? 1 : 7;
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() - days);
+  return d.toISOString().slice(0, 10); // YYYY-MM-DD (UTC)
+}
+
+function buildQuery() {
+  const min = Math.max(0, parseInt(els.minStars.value || "0", 10));
+  const maxRaw = els.maxStars.value.trim();
+  const max = maxRaw === "" ? null : Math.max(min, parseInt(maxRaw, 10));
+  const starQ = max === null ? `stars:>=${min}` : `stars:${min}..${max}`;
+  const parts = [`created:>=${windowStartDate()}`, starQ];
+  const lang = els.lang.value.trim();
+  if (lang) parts.push(`language:${lang}`);
+  return parts.join(" ");
+}
+
+function setBusy(busy) {
+  els.refreshBtn.disabled = busy;
+  els.moreBtn.disabled = busy;
+}
+
+function refresh() {
+  page = 1;
+  totalCount = 0;
+  seen.clear();
+  els.grid.innerHTML = "";
+  els.moreBtn.style.display = "none";
+  loadPage(true);
+}
+
+async function loadPage(isFresh) {
+  setBusy(true);
+  els.status.classList.remove("error");
+  els.status.textContent = isFresh ? "Searching…" : "Loading more…";
+  const q = buildQuery();
+  const url = `${API}?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${PER_PAGE}&page=${page}`;
+  const headers = { "Accept": "application/vnd.github+json" };
+  const token = els.token.value.trim();
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+
+  try {
+    const res = await fetch(url, { headers });
+    if (res.status === 403 || res.status === 429) {
+      const reset = res.headers.get("x-ratelimit-reset");
+      let when = "";
+      if (reset) {
+        const secs = Math.max(0, Math.round(parseInt(reset, 10) * 1000 - Date.now()) / 1000);
+        when = ` Try again in ~${Math.ceil(secs)}s, or add a token to raise the limit.`;
+      }
+      throw new Error(`Rate limited by GitHub.${when}`);
+    }
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(`GitHub API error ${res.status}: ${body.message || res.statusText}`);
+    }
+    const data = await res.json();
+    totalCount = data.total_count || 0;
+    const items = (data.items || []).filter(r => !seen.has(r.id));
+    items.forEach(r => { seen.add(r.id); els.grid.appendChild(renderCard(r)); });
+
+    const shown = seen.size;
+    if (shown === 0) {
+      els.status.textContent = "No projects matched. Try lowering Min stars, raising the cap, or switching to Weekly.";
+    } else {
+      els.status.textContent = `Showing ${shown} of ${totalCount.toLocaleString()} matching projects (${mode}, created since ${windowStartDate()}).`;
+    }
+
+    // pagination: more available?
+    const reachableTotal = Math.min(totalCount, MAX_RESULTS);
+    const canPageMore = page * PER_PAGE < reachableTotal;
+    if (canPageMore) {
+      page += 1;
+      els.moreBtn.style.display = "inline-block";
+    } else {
+      els.moreBtn.style.display = "none";
+      if (shown > 0) els.status.textContent += " End of results.";
+    }
+  } catch (err) {
+    els.status.classList.add("error");
+    els.status.textContent = err.message || String(err);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function renderCard(r) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const a = document.createElement("a");
+  a.className = "name";
+  a.href = r.html_url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = r.full_name;
+  card.appendChild(a);
+
+  const desc = document.createElement("div");
+  desc.className = "desc" + (r.description ? "" : " empty");
+  desc.textContent = r.description || "No description provided.";
+  card.appendChild(desc);
+
+  if (Array.isArray(r.topics) && r.topics.length) {
+    const tc = document.createElement("div");
+    tc.className = "topics";
+    r.topics.slice(0, 5).forEach(t => {
+      const s = document.createElement("span");
+      s.className = "topic";
+      s.textContent = t;
+      tc.appendChild(s);
+    });
+    card.appendChild(tc);
+  }
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.appendChild(span("star", `★ ${r.stargazers_count.toLocaleString()}`));
+  if (r.language) meta.appendChild(span("", r.language));
+  meta.appendChild(span("", `created ${ago(r.created_at)}`));
+  if (r.pushed_at) meta.appendChild(span("", `pushed ${ago(r.pushed_at)}`));
+  card.appendChild(meta);
+
+  return card;
+}
+
+function span(cls, text) {
+  const s = document.createElement("span");
+  if (cls) s.className = cls;
+  s.textContent = text;
+  return s;
+}
+
+function ago(iso) {
+  const then = new Date(iso).getTime();
+  const days = Math.floor((Date.now() - then) / 86400000);
+  if (days <= 0) return "today";
+  if (days === 1) return "1 day ago";
+  if (days < 30) return `${days} days ago`;
+  const months = Math.floor(days / 30);
+  return months === 1 ? "1 month ago" : `${months} months ago`;
+}
+
+// initial load
+refresh();
+</script>
+</body>
+</html>
