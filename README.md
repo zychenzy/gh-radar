@@ -23,7 +23,8 @@ cd gh-radar && python3 -m http.server 8000
 - **Language**: optional filter (e.g. `rust`, `python`).
 - **Refresh**: re-pull a fresh first page with current filters.
 - **Load more**: append the next page of results.
-- **GitHub token**: optional. Only raises the API rate limit (10/min anonymous, higher with a token).
+- **Theme**: app bar toggle cycles System → Light → Dark (Material Design 3). Preference is stored in localStorage.
+- **GitHub token**: optional (expand the panel). Only raises the API rate limit (10/min anonymous, higher with a token).
   Stored in your browser's localStorage, never sent anywhere except GitHub.
 
 ## How "trending" is measured
