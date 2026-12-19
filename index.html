@@ -5,10 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light dark" />
 <title>GH Radar — rising GitHub projects</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
 <style>
   /* ─── Material Design 3 tokens ─── */
   :root, [data-theme="light"] {
@@ -155,7 +151,7 @@
   }
 
   .material-symbols-outlined {
-    font-family: "Material Symbols Outlined";
+    font-family: system-ui;
     font-weight: normal;
     font-style: normal;
     font-size: 24px;
@@ -704,23 +700,100 @@
     .segmented button { flex: 1; justify-content: center; }
     .grid { grid-template-columns: 1fr; }
   }
+  /* Local controls */
+  .panels { flex-flow:row wrap; gap:6px }
+  .panels > details { flex:1; min-width:0 }
+  .panels > details[open] { flex-basis:100% }
+  .panels > details > summary { min-height:40px; padding:6px 14px }
+  .avatar { display:grid; place-items:center; color:var(--md-sys-color-primary); font-weight:600; overflow:hidden }
+  .avatar img { display:block; width:100%; height:100% }
+  .brand-icon svg { width:26px; height:26px }
+  .tools button { overflow-wrap:anywhere; max-width:100% }
+  details.panel > summary::after { content:"＋"; margin-left:auto; font-size:18px }
+  details.panel[open] > summary::after { content:"−" }
+  .toolbar, .switches, .tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+  .toolbar { margin:24px 0 14px }
+  .toolbar [hidden] { display:none }
+  .toolbar label, .switches label { display:flex; align-items:center; gap:6px }
+  .switches { margin:8px 0 16px }
+  #views { margin-right:auto }
+  input[type=checkbox] { width:17px; height:17px; margin:0; accent-color:var(--md-sys-color-primary) }
+  label,select,button { cursor:pointer }
+  select, .switches input:not([type=checkbox]) {
+    background:var(--md-sys-color-surface); color:inherit; padding:8px 12px; max-width:100%; font:inherit;
+    border:1px solid var(--md-sys-color-outline-variant); border-radius:10px; min-height:40px;
+  }
+  .action {
+    font-family:inherit; font-weight:500; font-size:13px; border:0;
+    background:transparent; color:var(--md-sys-color-primary); border-radius:10px; padding:7px 9px;
+  }
+  .action:hover { background:var(--md-state-hover) }
+  .action[aria-pressed=true] { background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container) }
+  .action:disabled { opacity:.45 }
+  .tools { gap:4px; margin:0 -6px -4px }
+  .tools details { margin-left:auto; font-size:13px }
+  .tools summary, .similar summary { cursor:pointer; color:var(--md-sys-color-primary); padding:6px }
+  .tools details[open] { width:100% }
+  .similar { font-size:13px; border-top:1px solid var(--md-sys-color-outline-variant) }
+  .similar li { overflow-wrap:anywhere; margin-bottom:6px }
+  .similar ul { padding:0; list-style:none; max-height:310px; overflow:auto }
+  .similar a { color:var(--md-sys-color-primary) }
+  #warning, #notice { color:var(--md-sys-color-error); margin-bottom:8px }
+  #hiddenList { overflow-wrap:anywhere }
+  .trend { font-size:13px; color:var(--md-sys-color-primary); font-weight:500 }
+  .topic { max-width:100%; overflow:hidden }
+  .meta { gap:8px }
+  .card-header { align-items:center }
+  .card-avatar { width:34px; height:34px }
+  .progress { max-width:22% }
+  .material-symbols-outlined { display:inline-flex; align-items:center; justify-content:center; font-family:system-ui }
+  @media(max-width:640px) {
+    #views { flex-basis:100% }
+    .segmented button { padding:0 8px }
+    .toolbar { gap:12px 6px; justify-content:space-between; font-size:13px }
+    select { padding:6px }
+    .filter-row { display:grid; gap:10px 8px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .filter-row .field:first-child { grid-column:1 / 3 }
+    .filter-actions { grid-column:3; grid-row:1 }
+    .filter-actions .btn { padding:0 6px; gap:4px }
+    .filter-row input { padding:8px 10px; height:40px }
+    .field-label { padding-left:0; letter-spacing:0 }
+    .panels > details > summary { font-size:12px; padding:4px 8px; gap:2px; letter-spacing:0 }
+    .panels > details:first-child { flex:1.5 }
+    .panels > details[open] { flex-basis:100% }
+    .panels > details > summary::after { font-size:14px }
+    .toolbar { margin:14px 0 8px }
+    .subtitle { display:none }
+    .status-bar { margin-bottom:12px }
+    .filter-card { padding:12px }
+    @media(max-width:365px) {
+      .filter-actions .material-symbols-outlined { display:none }
+      .panels > details > summary::after { display:none }
+      .field-label { font-size:11px }
+    }
+    .main { padding-top:12px }
+    .switches input:not([type=checkbox]) { width:100% }
+  }
 </style>
 </head>
 <body>
 <header class="top-app-bar">
   <div class="brand">
     <div class="brand-icon" aria-hidden="true">
-      <span class="material-symbols-outlined">radar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.6"/>
+        <path d="M12 12 19 5"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/>
+      </svg>
     </div>
     <h1>GH Radar</h1>
   </div>
   <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">
-    <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+    <span class="material-symbols-outlined" id="themeIcon">◐</span>
   </button>
 </header>
 
 <main class="main">
-  <p class="subtitle">Rising GitHub projects that have not hit the front-page trending list yet. Newly created repos that already cleared a star threshold inside the window.</p>
+  <p class="subtitle">Discover GitHub projects created in the last 24 hours or 7 days.</p>
 
   <section class="filter-card" aria-label="Search filters">
     <div class="filter-row">
@@ -728,11 +801,9 @@
         <span class="field-label">Window</span>
         <div class="segmented" id="windowSeg" role="group" aria-label="Time window">
           <button type="button" data-mode="daily" class="active" aria-pressed="true">
-            <span class="material-symbols-outlined" aria-hidden="true">today</span>
             Daily
           </button>
           <button type="button" data-mode="weekly" aria-pressed="false">
-            <span class="material-symbols-outlined" aria-hidden="true">date_range</span>
             Weekly
           </button>
         </div>
@@ -744,7 +815,7 @@
         </div>
       </div>
       <div class="field">
-        <label class="field-label" for="maxStars">Max stars (cap)</label>
+        <label class="field-label" for="maxStars">Max stars</label>
         <div class="text-field narrow">
           <input type="number" id="maxStars" min="0" value="500" inputmode="numeric" />
         </div>
@@ -752,12 +823,12 @@
       <div class="field">
         <label class="field-label" for="lang">Language</label>
         <div class="text-field wide">
-          <input type="text" id="lang" placeholder="e.g. rust, python" autocomplete="off" />
+          <input type="text" id="lang" placeholder="Any" autocomplete="off" />
         </div>
       </div>
       <div class="filter-actions">
         <button type="button" class="btn btn-filled" id="refreshBtn">
-          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          <span class="material-symbols-outlined" aria-hidden="true">↻</span>
           Refresh
         </button>
       </div>
@@ -765,34 +836,53 @@
   </section>
 
   <div class="panels">
-    <details class="panel">
-      <summary>
-        <span class="material-symbols-outlined" aria-hidden="true">key</span>
-        GitHub token
-        <span class="material-symbols-outlined chevron" aria-hidden="true">expand_more</span>
-      </summary>
+    <details class="panel" id="options">
+      <summary>Filters &amp; presets</summary>
       <div class="panel-body">
-        <p>Optional. Raises the API rate limit (anonymous is ~10 requests/min). Stored only in your browser’s localStorage; sent only to GitHub.</p>
-        <div class="field">
-          <label class="field-label" for="token">Personal access token</label>
-          <div class="text-field full">
-            <input type="password" id="token" placeholder="ghp_…" autocomplete="off" spellcheck="false" />
-          </div>
+        <div class="switches">
+          <label><input id="empty" type="checkbox" checked> Hide zero-size repos</label>
+          <label><input id="profiles" type="checkbox" checked> Hide .github</label>
+          <label><input id="archived" type="checkbox" checked> Hide archived</label>
+        </div>
+        <div class="switches">
+          <input id="presetName" maxlength="40" placeholder="Filter name" aria-label="Filter name">
+          <button class="btn btn-tonal" id="savePreset">Save filters</button>
+          <select id="presets" aria-label="Saved filters"></select>
+          <button class="action" id="deletePreset">Delete selected</button>
+        </div>
+        <p>Save the search fields and display options. Share the address after refreshing to reuse these filters.</p>
+        <details><summary id="manage">Hidden repositories and owners</summary><div id="hiddenList"></div></details>
+      </div>
+    </details>
+    <details class="panel">
+      <summary>Token</summary>
+      <div class="panel-body">
+        <p>Optional for public search. Sent only to GitHub. By default the token lasts for this tab's session.</p>
+        <div class="switches">
+          <input type="password" id="token" placeholder="Personal access token" aria-label="Personal access token" autocomplete="off" spellcheck="false">
+          <label><input type="checkbox" id="remember"> Remember on this device</label>
+          <button class="action" id="forget">Clear token</button>
         </div>
       </div>
     </details>
     <details class="panel">
-      <summary>
-        <span class="material-symbols-outlined" aria-hidden="true">info</span>
-        How “trending” is measured
-        <span class="material-symbols-outlined chevron" aria-hidden="true">expand_more</span>
-      </summary>
+      <summary>Ranking</summary>
       <div class="panel-body">
-        <p>Pure star count surfaces the already-famous. The signal for “rising but under-exposed” is stars gained recently, which the GitHub API cannot query directly. The reliable proxy: repos <strong>created inside the window</strong> that already passed a star threshold. The max-stars cap keeps the list below front-page trending repos. Query: <code>created:&gt;=DATE stars:MIN..MAX sort:stars</code>. There is no ranking; every card simply passed the threshold.</p>
+        <p>Daily covers the previous 24 hours, Weekly the previous 7 days. Refresh starts a new window. GitHub supplies up to 1,000 candidates in star order, 100 per request. Rankings cover loaded projects and may shift as you load more.</p>
+        <p><strong>Rising</strong> estimates stars per hour since creation using a minimum age of 3 hours. <strong>Popular</strong> uses total stars. <strong>Momentum</strong> ranks observed star changes per hour. Samples must be 1–24 hours apart. Revisit or refresh later to build history on this device.</p>
+        <p>Groups of at least eight zero-fork projects with the same language, similar star counts and sizes can be collapsed. Expand any group to explore all members. Opening a repository marks it read. Saved projects stay available locally beyond the search window.</p>
       </div>
     </details>
   </div>
-
+  <div class="toolbar">
+    <div id="views" class="segmented" role="group" aria-label="Collection">
+      <button data-view="discover">Discover</button><button data-view="unread">Unread</button><button data-view="saved">Saved</button>
+    </div>
+    <label id="foldLabel"><input type="checkbox" id="fold" checked> Group similar</label>
+    <label>Sort by <select id="sort"><option value="rising">Rising</option><option value="popular">Popular</option><option value="momentum">Momentum</option></select></label>
+  </div>
+  <div id="warning" role="alert"></div>
+  <div id="notice" role="alert"></div>
   <div class="status-bar">
     <div class="status" id="status" role="status" aria-live="polite"></div>
     <div class="progress" id="progress" aria-hidden="true"></div>
@@ -802,15 +892,363 @@
 
   <div class="footer-actions">
     <button type="button" class="btn btn-tonal" id="moreBtn" style="display:none;">
-      <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+      <span class="material-symbols-outlined" aria-hidden="true">↓</span>
       Load more
     </button>
   </div>
 </main>
 
 <script>
+/* @ghradar-pure */
+var GHRadar = (function () {
+  "use strict";
+
+  // A slower response must not paint over a newer filter change or refresh.
+  function ignoreResponse(requestId, latestId, errorName) {
+    return requestId !== latestId || errorName === "AbortError";
+  }
+
+  function listMatchesQuery(state, currentQuery) {
+    return state.shownQuery != null && state.shownQuery === currentQuery;
+  }
+
+  function initialState() {
+    return {
+      latestId: 0,
+      busy: false,
+      status: "",
+      error: false,
+      seenIds: [],
+      page: 1,
+      totalCount: 0,
+      shownQuery: null,
+      showMore: false,
+    };
+  }
+
+  function copyState(state, patch) {
+    const next = {
+      latestId: state.latestId,
+      busy: state.busy,
+      status: state.status,
+      error: state.error,
+      seenIds: state.seenIds.slice(),
+      page: state.page,
+      totalCount: state.totalCount,
+      shownQuery: state.shownQuery,
+      showMore: state.showMore,
+    };
+    if (!patch) return next;
+    Object.keys(patch).forEach(key => {
+      next[key] = key === "seenIds" ? patch.seenIds.slice() : patch[key];
+    });
+    return next;
+  }
+
+  function numeric(value) {
+    if (value == null) return null;
+    if (typeof value === "string" && value.trim() === "") return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function parseRetryAfter(value, now) {
+    if (value == null) return null;
+    const raw = String(value).trim();
+    if (!raw) return null;
+    if (/^-?\d+(\.\d+)?$/.test(raw)) return Math.max(0, Number(raw));
+    const date = Date.parse(raw);
+    if (Number.isFinite(date)) return Math.max(0, (date - now) / 1000);
+    return null;
+  }
+
+  function parseReset(reset, now) {
+    const unix = numeric(reset);
+    if (unix == null) return null;
+    return Math.max(0, (unix * 1000 - now) / 1000);
+  }
+
+  function waitSeconds(retryAfter, reset, now) {
+    const retry = parseRetryAfter(retryAfter, now);
+    if (retry != null) return retry;
+    return parseReset(reset, now);
+  }
+
+  function formatWait(seconds) {
+    const s = Math.ceil(seconds);
+    if (s <= 0) return null;
+    if (s < 60) return s + "s";
+    const minutes = Math.ceil(s / 60);
+    if (minutes < 60) return minutes === 1 ? "1 minute" : minutes + " minutes";
+    const hours = Math.ceil(minutes / 60);
+    return hours === 1 ? "1 hour" : hours + " hours";
+  }
+
+  function isRateLimited(status, remaining, bodyMessage, retryAfter) {
+    if (status === 429) return true;
+    if (/rate limit/i.test(bodyMessage || "")) return true;
+    if (status === 403 && numeric(remaining) === 0) return true;
+    if (status === 403 && retryAfter != null && String(retryAfter).trim() !== "") return true;
+    return false;
+  }
+
+  function rateLimitText(wait, hasToken) {
+    let when;
+    if (wait == null) when = "Wait a moment and try again.";
+    else if (wait <= 0) when = "Try again now.";
+    else when = "Try again in about " + formatWait(wait) + ".";
+    const hint = hasToken
+      ? " A token is in use. GitHub Search is still rate limited (about 30 requests per minute)."
+      : " Add a personal access token to raise the limit (anonymous Search is about 10 requests per minute).";
+    return "GitHub rate limit reached. " + when + hint;
+  }
+
+  function httpFailureText(status, statusText, bodyMessage) {
+    const body = (bodyMessage || "").trim();
+    if (status === 401) {
+      return "GitHub rejected the token (401" + (body ? ": " + body : "") + "). Check the token and try again.";
+    }
+    if (status === 403) {
+      return "GitHub refused the request (403" + (body ? ": " + body : "") + ").";
+    }
+    if (status === 422) {
+      return "GitHub could not run that search (422" + (body ? ": " + body : "") + "). Check the language and star range.";
+    }
+    const detail = body || String(statusText || "").trim() || "request failed";
+    return "GitHub API error " + status + ": " + detail;
+  }
+
+  function githubErrorMessage(info) {
+    const status = Number(info.status);
+    if (status >= 200 && status < 300) return null;
+    const now = typeof info.now === "number" ? info.now : Date.now();
+    const body = info.bodyMessage ? String(info.bodyMessage) : "";
+    if (!Number.isFinite(status) || status <= 0) {
+      return "Could not reach GitHub. Check your connection and try Refresh.";
+    }
+    if (isRateLimited(status, info.remaining, body, info.retryAfter)) {
+      return rateLimitText(waitSeconds(info.retryAfter, info.reset, now), Boolean(info.hasToken));
+    }
+    return httpFailureText(status, info.statusText, body);
+  }
+
+  function clientErrorMessage(err) {
+    if (err && err.name === "AbortError") return "";
+    const msg = err && err.message ? String(err.message) : "";
+    if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg)) {
+      return "Could not reach GitHub. Check your connection and try Refresh.";
+    }
+    if (err && err.name === "SyntaxError") {
+      return "GitHub returned an unreadable response. Try Refresh.";
+    }
+    return msg || "Could not load projects from GitHub. Try Refresh.";
+  }
+
+  const HOUR = 3600000;
+
+  function searchWindow(filters, now) {
+    const stamp = time => new Date(time).toISOString().slice(0, 19) + "+00:00";
+    const since = stamp(now - (filters.mode === "daily" ? 24 : 168) * HOUR);
+    const stars = filters.max === "" ? ">=" + filters.min : filters.min + ".." + filters.max;
+    const parts = ["is:public", "created:" + since + ".." + stamp(now), "stars:" + stars];
+    if (filters.lang) parts.push('language:"' + filters.lang + '"');
+    return { since, query: parts.join(" ") };
+  }
+
+  function validate(filters) {
+    const valid = v => /^\d+$/.test(v) && Number.isSafeInteger(Number(v));
+    if (!valid(filters.min) || (filters.max !== "" && !valid(filters.max))) {
+      return "Enter whole, non-negative star counts.";
+    }
+    if (filters.max !== "" && Number(filters.max) < Number(filters.min)) {
+      return "Max stars must be at least Min stars. Clear Max for no cap.";
+    }
+    if (/["\\\r\n]/.test(filters.lang)) return "Enter one language without quotes.";
+    return "";
+  }
+
+  // Keep one observation per 15 minutes, plus the most recent reading.
+  function record(points, time, stars) {
+    const kept = points.filter(p => time - p.time <= 24 * HOUR && p.time < time);
+    if (kept.length > 1 && kept.at(-1).time - kept.at(-2).time < HOUR / 4) kept.pop();
+    return [...kept, {time, stars}];
+  }
+
+  function growth(points, time) {
+    const last = points?.at(-1);
+    if (!last || last.time !== time) return null;
+    const first = points.find(p => time - p.time <= 24 * HOUR);
+    if (!first || time - first.time < HOUR) return null;
+    const hours = (time - first.time) / HOUR;
+    const delta = last.stars - first.stars;
+    return {delta, hours, rate: delta / hours};
+  }
+
+  function rising(repo, time) {
+    return repo.stargazers_count / Math.max(3, (time - Date.parse(repo.created_at)) / HOUR);
+  }
+
+  function rank(items, sort) {
+    const score = r => sort === "momentum" ? (r.change?.rate ?? -Infinity)
+      : sort === "rising" ? r.speed : r.stargazers_count;
+    return items.slice().sort((a,b) => score(b) - score(a) ||
+      b.stargazers_count - a.stargazers_count || a.id - b.id);
+  }
+
+  // Use a stable star-sorted anchor, but show the highest ranked member.
+  function cluster(items) {
+    const buckets = new Map();
+    const memberships = new Map();
+    for (const repo of rank(items, "popular")) {
+      if (!repo.language || !repo.size || repo.forks_count !== 0) continue;
+      if (!buckets.has(repo.language)) buckets.set(repo.language, []);
+      const groups = buckets.get(repo.language);
+      let group = groups.find(([head]) =>
+        repo.stargazers_count >= head.stargazers_count * .95 &&
+        repo.size >= head.size / 2 && repo.size <= head.size * 2);
+      if (!group) groups.push(group = []);
+      group.push(repo);
+      memberships.set(repo.id, group);
+    }
+    const leads = new Map();
+    const rows = [];
+    for (const repo of items) {
+      const group = memberships.get(repo.id);
+      if (group?.length >= 8) {
+        if (leads.has(group)) {
+          leads.get(group).others.push(repo);
+          continue;
+        }
+        const row = {repo, others: []};
+        leads.set(group, row);
+        rows.push(row);
+      } else rows.push({repo, others: []});
+    }
+    return rows;
+  }
+
+  function applySearchPage(input) {
+    const items = Array.isArray(input.items) ? input.items : [];
+    const seenIds = Array.isArray(input.seenIds) ? input.seenIds : [];
+    const seen = new Set(seenIds);
+    const freshItems = [];
+    for (const item of items) {
+      if (!Number.isSafeInteger(item?.id) || seen.has(item.id)) continue;
+      seen.add(item.id);
+      freshItems.push(item);
+    }
+    const totalCount = Number(input.totalCount) || 0;
+    const page = input.page;
+    const reachableTotal = Math.min(totalCount, input.maxResults);
+    const showMore = page * input.perPage < reachableTotal;
+    const shown = seen.size;
+    let status;
+    if (shown === 0) {
+      status = "No projects matched. Try lowering Min stars, raising the cap, or switching to Weekly.";
+    } else {
+      status = "Showing " + shown + " of " + totalCount.toLocaleString() + " matching projects (" + input.mode + ", created since " + input.since + ").";
+      if (!showMore) status += " End of results.";
+    }
+    return {
+      seenIds: Array.from(seen),
+      freshItems: freshItems,
+      totalCount: totalCount,
+      showMore: showMore,
+      nextPage: showMore ? page + 1 : page,
+      status: status,
+    };
+  }
+
+  function reduce(state, event) {
+    if (event.type === "start") return reduceStart(state, event);
+    if (event.type === "success") return reduceSuccess(state, event);
+    if (event.type === "failure") return reduceFailure(state, event);
+    return { state: state, effect: { type: "none" } };
+  }
+
+  function reduceStart(state, event) {
+    const id = state.latestId + 1;
+    const fresh = Boolean(event.fresh);
+    const query = String(event.query || "");
+    const request = {
+      id: id,
+      fresh: fresh,
+      query: query,
+      mode: event.mode,
+      since: event.since,
+      page: fresh ? 1 : state.page,
+      seenIds: fresh ? [] : state.seenIds.slice(),
+      perPage: event.perPage,
+      maxResults: event.maxResults,
+    };
+    // Keep the cards already on screen until this request succeeds.
+    const next = copyState(state, {
+      latestId: id,
+      busy: true,
+      status: fresh ? "Searching…" : "Loading more…",
+      error: false,
+    });
+    return { state: next, request: request, effect: { type: "none" } };
+  }
+
+  function reduceSuccess(state, event) {
+    if (ignoreResponse(event.requestId, state.latestId)) {
+      return { state: state, effect: { type: "none" } };
+    }
+    const applied = applySearchPage({
+      items: event.items || [],
+      totalCount: event.totalCount || 0,
+      seenIds: event.seenIds || [],
+      page: event.page,
+      perPage: event.perPage,
+      maxResults: event.maxResults,
+      mode: event.mode,
+      since: event.since,
+    });
+    return {
+      state: copyState(state, {
+        busy: false,
+        status: applied.status,
+        error: false,
+        seenIds: applied.seenIds,
+        page: applied.nextPage,
+        totalCount: applied.totalCount,
+        shownQuery: event.query,
+        showMore: applied.showMore,
+      }),
+      effect: { type: event.fresh ? "replace" : "append", items: applied.freshItems },
+    };
+  }
+
+  function reduceFailure(state, event) {
+    if (ignoreResponse(event.requestId, state.latestId, event.errorName)) {
+      return { state: state, effect: { type: "none" } };
+    }
+    return {
+      state: copyState(state, {
+        busy: false,
+        error: true,
+        status: event.message || "Could not load projects from GitHub. Try Refresh.",
+      }),
+      effect: { type: "error" },
+    };
+  }
+
+  return {
+    searchWindow, validate, record, growth, rising, rank, cluster,
+    ignoreResponse: ignoreResponse,
+    listMatchesQuery: listMatchesQuery,
+    initialState: initialState,
+    reduce: reduce,
+    githubErrorMessage: githubErrorMessage,
+    clientErrorMessage: clientErrorMessage,
+    applySearchPage: applySearchPage,
+  };
+})();
+/* @ghradar-pure-end */
+
 const API = "https://api.github.com/search/repositories";
-const PER_PAGE = 30;
+const PER_PAGE = 100;
 const MAX_RESULTS = 1000; // GitHub Search API hard cap
 
 const els = {
@@ -829,9 +1267,8 @@ const els = {
 };
 
 let mode = "daily";
-let page = 1;
-let totalCount = 0;
-const seen = new Set();
+let model = GHRadar.initialState();
+let activeController = null;
 
 const DEFAULTS = {
   daily:  { min: 10, max: 500 },
@@ -841,7 +1278,7 @@ const DEFAULTS = {
 /* ─── Theme ─── */
 const THEME_KEY = "ghr_theme";
 const THEME_ORDER = ["system", "light", "dark"];
-const THEME_ICONS = { system: "brightness_auto", light: "light_mode", dark: "dark_mode" };
+const THEME_ICONS = { system: "◐", light: "☀", dark: "☾" };
 const THEME_LABELS = {
   system: "Theme: system (click for light)",
   light: "Theme: light (click for dark)",
@@ -849,7 +1286,7 @@ const THEME_LABELS = {
 };
 
 function getThemePref() {
-  const v = localStorage.getItem(THEME_KEY);
+  const v = storage(THEME_KEY);
   return THEME_ORDER.includes(v) ? v : "system";
 }
 
@@ -866,127 +1303,313 @@ function applyTheme(pref) {
 }
 
 function cycleTheme() {
-  const cur = getThemePref();
+  const cur = document.documentElement.dataset.theme || "system";
   const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
-  localStorage.setItem(THEME_KEY, next);
+  storage(THEME_KEY, next);
   applyTheme(next);
 }
 
 applyTheme(getThemePref());
 els.themeBtn.addEventListener("click", cycleTheme);
 
-/* ─── Token ─── */
-els.token.value = localStorage.getItem("ghr_token") || "";
-els.token.addEventListener("change", () => localStorage.setItem("ghr_token", els.token.value.trim()));
+function $(id) { return document.getElementById(id); }
+const BATCH = 30;
+const flags = ["fold", "empty", "profiles", "archived"];
+const fields = ["minStars", "maxStars", "lang"];
+let view = "discover";
+let limit = BATCH;
+let pool = [];
+let current = null;
+let cachedAt = null;
+const stores = {saved:new Map(), read:new Map(), hidden:new Map(), owners:new Map(),
+  history:new Map(), presets:new Map(), cache:new Map()};
+let db;
 
-/* ─── Window toggle ─── */
-els.windowSeg.querySelectorAll("button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (btn.dataset.mode === mode) return;
-    mode = btn.dataset.mode;
-    els.windowSeg.querySelectorAll("button").forEach(b => {
-      const on = b === btn;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    els.minStars.value = DEFAULTS[mode].min;
-    els.maxStars.value = DEFAULTS[mode].max;
-    refresh();
-  });
-});
-
-els.refreshBtn.addEventListener("click", refresh);
-els.moreBtn.addEventListener("click", () => loadPage(false));
-
-function windowStartDate() {
-  const days = mode === "daily" ? 1 : 7;
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() - days);
-  return d.toISOString().slice(0, 10);
+function storageWarning() {
+  $("warning").textContent = "Browser storage unavailable. Some changes may only last until you close this page.";
 }
 
-function buildQuery() {
-  const min = Math.max(0, parseInt(els.minStars.value || "0", 10));
-  const maxRaw = els.maxStars.value.trim();
-  const max = maxRaw === "" ? null : Math.max(min, parseInt(maxRaw, 10));
-  const starQ = max === null ? `stars:>=${min}` : `stars:${min}..${max}`;
-  const parts = [`created:>=${windowStartDate()}`, starQ];
-  const lang = els.lang.value.trim();
-  if (lang) parts.push(`language:${lang}`);
-  return parts.join(" ");
-}
-
-function setBusy(busy) {
-  els.refreshBtn.disabled = busy;
-  els.moreBtn.disabled = busy;
-  els.progress.classList.toggle("active", busy);
-  els.progress.setAttribute("aria-hidden", busy ? "false" : "true");
-}
-
-function refresh() {
-  page = 1;
-  totalCount = 0;
-  seen.clear();
-  els.grid.innerHTML = "";
-  els.moreBtn.style.display = "none";
-  loadPage(true);
-}
-
-async function loadPage(isFresh) {
-  setBusy(true);
-  els.status.classList.remove("error");
-  els.status.textContent = isFresh ? "Searching…" : "Loading more…";
-  const q = buildQuery();
-  const url = `${API}?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${PER_PAGE}&page=${page}`;
-  const headers = { "Accept": "application/vnd.github+json" };
-  const token = els.token.value.trim();
-  if (token) headers["Authorization"] = `Bearer ${token}`;
-
+function storage(key, value, session = false) {
   try {
-    const res = await fetch(url, { headers });
-    if (res.status === 403 || res.status === 429) {
-      const reset = res.headers.get("x-ratelimit-reset");
-      let when = "";
-      if (reset) {
-        const secs = Math.max(0, Math.round(parseInt(reset, 10) * 1000 - Date.now()) / 1000);
-        when = ` Try again in ~${Math.ceil(secs)}s, or add a token to raise the limit.`;
-      }
-      throw new Error(`Rate limited by GitHub.${when}`);
-    }
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(`GitHub API error ${res.status}: ${body.message || res.statusText}`);
-    }
-    const data = await res.json();
-    totalCount = data.total_count || 0;
-    const items = (data.items || []).filter(r => !seen.has(r.id));
-    items.forEach(r => { seen.add(r.id); els.grid.appendChild(renderCard(r)); });
+    const area = session ? sessionStorage : localStorage;
+    if (value === undefined) return area.getItem(key);
+    if (value === null) area.removeItem(key);
+    else area.setItem(key, value);
+  } catch { storageWarning(); }
+}
 
-    const shown = seen.size;
-    if (shown === 0) {
-      els.status.textContent = "No projects matched. Try lowering Min stars, raising the cap, or switching to Weekly.";
-    } else {
-      els.status.textContent = `Showing ${shown} of ${totalCount.toLocaleString()} matching projects (${mode}, created since ${windowStartDate()}).`;
+// One object store per collection. An action writes only the affected keys.
+async function openLibrary() {
+  try {
+    db = await new Promise((resolve, reject) => {
+      const open = indexedDB.open("gh-radar", 1);
+      open.onupgradeneeded = () => {
+        for (const name in stores) open.result.createObjectStore(name, {keyPath:"id"});
+      };
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = open.onblocked = reject;
+    });
+    db.onversionchange = () => { db.close(); db = null; storageWarning(); };
+    const tx = db.transaction(Object.keys(stores));
+    await Promise.all(Object.keys(stores).map(name => new Promise((resolve,reject) => {
+      const request = tx.objectStore(name).getAll();
+      request.onerror = reject;
+      request.onsuccess = () => {
+        for (const {id,value} of request.result) stores[name].set(id,value);
+        resolve();
+      };
+    })));
+    const expired = [];
+    for (const [id, points] of stores.history) {
+      if (points.at(-1).time < Date.now() - 86400000) expired.push([id,null]);
     }
+    write("history", expired);
+  } catch { db = null; storageWarning(); }
+}
 
-    const reachableTotal = Math.min(totalCount, MAX_RESULTS);
-    const canPageMore = page * PER_PAGE < reachableTotal;
-    if (canPageMore) {
-      page += 1;
-      els.moreBtn.style.display = "inline-flex";
-    } else {
-      els.moreBtn.style.display = "none";
-      if (shown > 0) els.status.textContent += " End of results.";
+function write(name, changes) {
+  for (const [id, value] of changes) {
+    if (value === null) stores[name].delete(id);
+    else stores[name].set(id,value);
+  }
+  if (!db || !changes.length) return;
+  try {
+    const tx = db.transaction(name,"readwrite");
+    tx.onabort = storageWarning;
+    const table = tx.objectStore(name);
+    for (const [id,value] of changes) {
+      if (value === null) table.delete(id);
+      else table.put({id,value});
     }
-  } catch (err) {
-    els.status.classList.add("error");
-    els.status.textContent = err.message || String(err);
-  } finally {
-    setBusy(false);
+  } catch { storageWarning(); }
+}
+
+function compact(r) {
+  const {id,full_name,name,description,topics,language,created_at,pushed_at,stargazers_count,
+    forks_count,size,archived} = r;
+  return {id,full_name,name,description,topics,language,created_at,pushed_at,stargazers_count,
+    forks_count,size,archived,html_url:"https://github.com/" + full_name,
+    owner:{login:r.owner?.login || full_name.split("/")[0], avatar_url:r.owner?.avatar_url}};
+}
+
+function observe(items) {
+  const time = Date.now();
+  const rows = items.map(item => ({...compact(item), observed:time}));
+  write("history", rows.map(r => [r.id,GHRadar.record(stores.history.get(r.id) || [],time,r.stargazers_count)]));
+  write("saved", rows.filter(r => stores.saved.has(r.id)).map(r => [r.id,r]));
+  return rows;
+}
+
+function filters() {
+  return {mode, min:els.minStars.value.trim() || "0", max:els.maxStars.value.trim(), lang:els.lang.value.trim()};
+}
+function preferences() {
+  return {...filters(),sort:$("sort").value, ...Object.fromEntries(flags.map(k=>[k,$(k).checked?"1":"0"]))};
+}
+function setMode(next) {
+  mode = next;
+  for (const btn of els.windowSeg.querySelectorAll("button")) {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+    btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode));
+  }
+}
+function restore(p) {
+  setMode(p.mode === "weekly" ? "weekly" : "daily");
+  els.minStars.value = p.min ?? DEFAULTS[mode].min;
+  els.maxStars.value = p.max ?? DEFAULTS[mode].max;
+  els.lang.value = p.lang ?? "";
+  $("sort").value = ["rising","popular","momentum"].includes(p.sort) ? p.sort : "rising";
+  for (const k of flags) $(k).checked = p[k] !== "0";
+}
+function rememberFilters() {
+  if (validation()) return;
+  const hash = new URLSearchParams(preferences()).toString();
+  storage("ghr_filters",hash);
+  try { history.replaceState(null,"","#" + hash); } catch { /* restricted file URL */ }
+}
+function validation() {
+  if (els.minStars.validity.badInput || els.maxStars.validity.badInput) return "Enter whole star counts.";
+  return GHRadar.validate(filters());
+}
+function matches() {
+  return current && current.key === JSON.stringify(filters()) && !validation();
+}
+function tokenChanged() {
+  const token = els.token.value.trim() || null;
+  const persist = $("remember").checked;
+  storage("ghr_token", persist ? token : null);
+  storage("ghr_token", persist ? null : token, true);
+  storage("ghr_remember", persist && token ? "1" : null);
+}
+
+function renderPresets(selected = "") {
+  $("presets").replaceChildren(new Option("Load saved filters…",""));
+  for (const key of stores.presets.keys()) $("presets").add(new Option(key,key));
+  $("presets").value = selected;
+  $("deletePreset").disabled = !selected;
+}
+function action(label, click, pressed) {
+  const button = document.createElement("button");
+  button.className = "action";
+  button.type = "button";
+  button.textContent = label;
+  button.onclick = click;
+  if (pressed !== undefined) button.setAttribute("aria-pressed", String(pressed));
+  return button;
+}
+function renderHidden() {
+  $("hiddenList").replaceChildren();
+  $("manage").textContent = "Hidden repositories and owners (" + (stores.hidden.size + stores.owners.size) + ")";
+  for (const name of ["hidden","owners"]) {
+    for (const [id,label] of stores[name]) {
+      const row = document.createElement("div");
+      row.append(label,action("Restore",()=>{write(name,[[id,null]]); renderHidden(); render();}));
+      $("hiddenList").append(row);
+    }
+  }
+}
+function hide(r, owner) {
+  if (owner) write("owners",[[r.owner.login,r.owner.login]]);
+  else write("hidden",[[r.id,r.full_name]]);
+  renderHidden();
+  render();
+}
+
+function results() {
+  const saved = view === "saved";
+  const source = saved ? [...stores.saved.values()] : pool.filter(r =>
+    !stores.hidden.has(r.id) && !stores.owners.has(r.owner.login) &&
+    !(view === "unread" && stores.read.has(r.id)) &&
+    !($("empty").checked && r.size === 0) &&
+    !($("profiles").checked && r.name === ".github") &&
+    !($("archived").checked && r.archived));
+  const rows = source.map(r => ({...r, speed:GHRadar.rising(r,r.observed),
+    change:GHRadar.growth(stores.history.get(r.id),r.observed)}));
+  const ranked = GHRadar.rank(rows,$("sort").value);
+  return !saved && $("fold").checked ? GHRadar.cluster(ranked) : ranked.map(repo=>({repo,others:[]}));
+}
+
+function updateControls(rows) {
+  const busy = model.busy;
+  const saved = view === "saved";
+  const invalid = validation();
+  $("notice").textContent = invalid || (!saved && current && !matches() && !busy ? "Filters changed. Refresh to apply." : "");
+  els.refreshBtn.disabled = busy || Boolean(invalid);
+  els.moreBtn.disabled = busy;
+  els.moreBtn.style.display = (saved || matches()) && (rows.length > limit || (!saved && model.showMore)) ? "inline-flex" : "none";
+  els.progress.classList.toggle("active",busy);
+  els.progress.setAttribute("aria-hidden",String(!busy));
+  els.status.classList.toggle("error",model.error && !saved);
+  const shown = Math.min(rows.length,limit);
+  const grouped = rows.slice(0,limit).reduce((sum,row)=>sum+row.others.length,0);
+  const info = [];
+  if (saved) info.push(shown + " of " + rows.length + " saved projects · All windows and filters · Last observed data.");
+  else {
+    if (busy || model.error) info.push(model.status);
+    if (cachedAt) info.push("Cached " + new Date(cachedAt).toLocaleString() + ".");
+    if (current) {
+      info.push(shown + " shown" + (grouped ? " · " + grouped + " grouped" : "") + " · " +
+        pool.length + " loaded of " + model.totalCount.toLocaleString() + " matches · " +
+        (current.mode === "daily" ? "24h" : "7d") + " ending " + new Date(current.time).toLocaleString() + ".");
+      if (current.partial) info.push("GitHub returned partial results. Refresh to retry.");
+      if (model.totalCount > MAX_RESULTS) info.push("Only the first 1,000 matches are accessible.");
+    }
+  }
+  if (!rows.length && !busy && !model.error && !saved) {
+    info.push(pool.length ? "No visible projects. Check filters or load more." : "No matches. Try a wider window or lower Min stars.");
+  }
+  if ($("sort").value === "momentum" && rows.length) {
+    info.push("Projects without samples 1–24h apart appear last. Refresh later to measure growth.");
+  }
+  els.status.textContent = info.join(" ");
+  $("foldLabel").hidden = saved;
+  for (const btn of $("views").children) {
+    const on = btn.dataset.view === view;
+    btn.classList.toggle("active",on);
+    btn.setAttribute("aria-pressed",String(on));
+    if (btn.dataset.view === "saved") btn.textContent = "Saved " + stores.saved.size;
   }
 }
 
-function renderCard(r) {
+function render(rows = results()) {
+  updateControls(rows);
+  els.grid.replaceChildren(...rows.slice(0,limit).map(({repo,others}) => renderCard(repo,others)));
+}
+
+async function fetchPage(request, signal) {
+  const headers = { Accept:"application/vnd.github+json" };
+  const token = els.token.value.trim();
+  if (token) headers.Authorization = "Bearer " + token;
+  const params = new URLSearchParams({q:request.query,sort:"stars",order:"desc",per_page:request.perPage,page:request.page});
+  const res = await fetch(API + "?" + params, {headers,signal,cache:"no-store"});
+  if (!res.ok) {
+    throw new Error(GHRadar.githubErrorMessage({
+      status:res.status,statusText:res.statusText,remaining:res.headers.get("x-ratelimit-remaining"),
+      reset:res.headers.get("x-ratelimit-reset"),retryAfter:res.headers.get("retry-after"),
+      bodyMessage:await readBodyMessage(res),hasToken:Boolean(token),now:Date.now()
+    }));
+  }
+  const data = await res.json();
+  if (!Array.isArray(data?.items) || !Number.isFinite(data.total_count)) throw new SyntaxError();
+  return data;
+}
+
+function refresh() {
+  if (validation()) return updateControls(results());
+  rememberFilters();
+  view = "discover";
+  const time = Date.now();
+  const f = filters();
+  load({key:JSON.stringify(f),mode,time,...GHRadar.searchWindow(f,time)},true);
+}
+
+async function load(search, fresh, allowExtra = true) {
+  activeController?.abort();
+  const controller = new AbortController();
+  activeController = controller;
+  const started = GHRadar.reduce(model, {type:"start",...search,fresh,perPage:PER_PAGE,maxResults:MAX_RESULTS});
+  const request = started.request;
+  model = started.state;
+  updateControls(results());
+  try {
+    const data = await fetchPage(request,controller.signal);
+    if (GHRadar.ignoreResponse(request.id,model.latestId)) return;
+    const ok = GHRadar.reduce(model,{...request,type:"success",requestId:request.id,
+      items:data.items.filter(r=>r?.full_name && !r.private && Number.isFinite(r.stargazers_count) &&
+        Number.isFinite(Date.parse(r.created_at))),totalCount:data.total_count});
+    const added = observe(ok.effect.items);
+    pool = fresh ? added : pool.concat(added);
+    if (fresh) limit = BATCH;
+    model = ok.state;
+    current = {...search,partial:Boolean(search.partial || data.incomplete_results)};
+    cachedAt = null;
+    if (request.page <= 2) write("cache",[["last",{pool,current,model,at:Date.now()}]]);
+    const rows = results();
+    render(rows);
+    // Bound automatic backfill so a restrictive filter cannot drain the quota.
+    if (allowExtra && matches() && view !== "saved" && rows.length < limit && model.showMore) {
+      return load(current,false,false);
+    }
+  } catch (err) {
+    if (GHRadar.ignoreResponse(request.id,model.latestId,err?.name)) return;
+    model = GHRadar.reduce(model,{type:"failure",requestId:request.id,message:GHRadar.clientErrorMessage(err)}).state;
+    updateControls(results());
+  }
+}
+
+async function readBodyMessage(res) {
+  try {
+    const text = await res.text();
+    if (!text) return "";
+    const body = JSON.parse(text);
+    return body && typeof body.message === "string" ? body.message : "";
+  } catch (err) {
+    if (err && err.name === "AbortError") throw err;
+    return "";
+  }
+}
+
+function renderCard(r,others) {
   const card = document.createElement("article");
   card.className = "card";
   card.setAttribute("role", "listitem");
@@ -994,15 +1617,21 @@ function renderCard(r) {
   const header = document.createElement("div");
   header.className = "card-header";
 
-  if (r.owner && r.owner.avatar_url) {
+  const avatar = document.createElement("div");
+  avatar.className = "card-avatar avatar";
+  avatar.setAttribute("aria-hidden","true");
+  avatar.textContent = r.owner.login[0]?.toUpperCase() || "?";
+  header.appendChild(avatar);
+  if (r.owner.avatar_url) {
     const img = document.createElement("img");
-    img.className = "card-avatar";
-    img.src = r.owner.avatar_url;
+    const initial = avatar.textContent;
+    img.onerror = () => { avatar.textContent = initial; };
+    avatar.replaceChildren(img);
     img.alt = "";
     img.width = 40;
     img.height = 40;
     img.loading = "lazy";
-    header.appendChild(img);
+    img.src = r.owner.avatar_url;
   }
 
   const titleBlock = document.createElement("div");
@@ -1014,6 +1643,7 @@ function renderCard(r) {
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   a.textContent = r.full_name;
+  track(a,r);
   titleBlock.appendChild(a);
   header.appendChild(titleBlock);
   card.appendChild(header);
@@ -1040,7 +1670,7 @@ function renderCard(r) {
 
   const starEl = document.createElement("span");
   starEl.className = "star";
-  starEl.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">star</span>${r.stargazers_count.toLocaleString()}`;
+  starEl.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">★</span>${r.stargazers_count.toLocaleString()}`;
   meta.appendChild(starEl);
 
   if (r.language) {
@@ -1050,16 +1680,30 @@ function renderCard(r) {
   }
 
   const created = document.createElement("span");
-  created.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">schedule</span>created ${ago(r.created_at)}`;
+  created.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">◷</span>created ${ago(r.created_at)}`;
   meta.appendChild(created);
 
   if (r.pushed_at) {
     const pushed = document.createElement("span");
-    pushed.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">update</span>pushed ${ago(r.pushed_at)}`;
+    pushed.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">↻</span>pushed ${ago(r.pushed_at)}`;
     meta.appendChild(pushed);
   }
 
+  meta.append((r.forks_count ?? 0) + " forks");
   card.appendChild(meta);
+  const trend = document.createElement("div");
+  trend.className = "trend";
+  const c = r.change;
+  const observed = c ? (c.delta > 0 ? "+" : "") + c.delta + " stars in " + c.hours.toFixed(1) + "h" : "Awaiting history";
+  trend.textContent = r.speed.toFixed(2) + " ★/h est. · " + observed;
+  if (view === "saved") trend.textContent += " · " + new Date(r.observed).toLocaleString();
+  card.append(trend);
+  const tools = document.createElement("div");
+  tools.className = "tools";
+  tools.append(saveButton(r),readButton(r));
+  if (view !== "saved") tools.append(hideActions(r));
+  card.append(tools);
+  if (others.length) card.append(similar(others));
   return card;
 }
 
@@ -1074,14 +1718,180 @@ function escapeHtml(str) {
 function ago(iso) {
   const then = new Date(iso).getTime();
   const days = Math.floor((Date.now() - then) / 86400000);
-  if (days <= 0) return "today";
+  if (days <= 0) return Date.now()-then < 3600000 ? "<1h ago" : Math.floor((Date.now()-then)/3600000) + "h ago";
   if (days === 1) return "1 day ago";
   if (days < 30) return `${days} days ago`;
   const months = Math.floor(days / 30);
   return months === 1 ? "1 month ago" : `${months} months ago`;
 }
 
-refresh();
+function mark(r, value) {
+  if (stores.read.has(r.id) === value) return;
+  write("read",[[r.id,value ? Date.now() : null]]);
+  if (view === "unread") render();
+  else {
+    const button = $("read-" + r.id);
+    if (button) {
+      button.textContent = value ? "Read" : "Mark read";
+      button.setAttribute("aria-pressed",String(value));
+    }
+  }
+}
+function track(link,r) {
+  link.addEventListener("click",()=>mark(r,true));
+  link.addEventListener("auxclick",e=>{if(e.button===1) mark(r,true);});
+}
+function saveButton(r) {
+  const btn = action(stores.saved.has(r.id) ? "★ Saved" : "☆ Save",()=>{
+    const save = !stores.saved.has(r.id);
+    write("saved",[[r.id,save ? {...compact(r),observed:r.observed} : null]]);
+    if (view === "saved") return render();
+    btn.textContent = save ? "★ Saved" : "☆ Save";
+    btn.setAttribute("aria-pressed",String(save));
+    updateControls(results());
+  },stores.saved.has(r.id));
+  return btn;
+}
+function readButton(r) {
+  const read = stores.read.has(r.id);
+  const btn = action(read ? "Read" : "Mark read",()=>mark(r,!stores.read.has(r.id)),read);
+  btn.id = "read-" + r.id;
+  return btn;
+}
+function hideActions(r) {
+  const menu = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Hide";
+  menu.append(summary,action("Hide repo",()=>hide(r,false)),action("Mute @" + r.owner.login,()=>hide(r,true)));
+  return menu;
+}
+function similar(others) {
+  const details = document.createElement("details");
+  details.className = "similar";
+  const summary = document.createElement("summary");
+  summary.textContent = others.length + " similar projects";
+  details.append(summary);
+  details.ontoggle = () => {
+    if (!details.open || details.children.length > 1) return;
+    const list = document.createElement("ul");
+    for (const r of others) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = r.html_url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = r.full_name;
+      track(a,r);
+      const tools = document.createElement("div");
+      tools.className = "tools";
+      tools.append(saveButton(r),readButton(r),hideActions(r));
+      li.append(a," · ★ " + r.stargazers_count,tools);
+      list.append(li);
+    }
+    details.append(list);
+  };
+  return details;
+}
+
+function initControls() {
+  $("views").onclick = e => {
+    if (!e.target.dataset.view) return;
+    view = e.target.dataset.view;
+    limit = BATCH;
+    render();
+  };
+  for (const button of els.windowSeg.querySelectorAll("button")) {
+    button.onclick = () => {
+      if (mode === button.dataset.mode) return;
+      setMode(button.dataset.mode);
+      els.minStars.value = DEFAULTS[mode].min;
+      els.maxStars.value = DEFAULTS[mode].max;
+      refresh();
+    };
+  }
+  for (const id of fields) {
+    $(id).oninput = () => updateControls(results());
+    $(id).onkeydown = e => { if (e.key === "Enter") refresh(); };
+  }
+  for (const id of [...flags,"sort"]) {
+    $(id).onchange = () => {
+      if (matches()) rememberFilters();
+      limit = BATCH;
+      render();
+    };
+  }
+  els.moreBtn.onclick = () => {
+    if (view !== "saved" && !matches()) return;
+    const rows = results();
+    if (rows.length >= limit) limit += BATCH;
+    render(rows);
+    if (view !== "saved" && rows.length < limit && model.showMore) load(current,false);
+  };
+  els.refreshBtn.onclick = refresh;
+  els.token.oninput = $("remember").onchange = tokenChanged;
+  $("forget").onclick = () => {
+    els.token.value = "";
+    $("remember").checked = false;
+    tokenChanged();
+  };
+  $("savePreset").onclick = () => {
+    const key = $("presetName").value.trim();
+    if (!key || validation()) {
+      $("notice").textContent = validation() || "Enter a name for the filters.";
+      return;
+    }
+    write("presets",[[key,preferences()]]);
+    renderPresets(key);
+    $("notice").textContent = "";
+  };
+  $("presets").onchange = () => {
+    const key = $("presets").value;
+    $("deletePreset").disabled = !key;
+    if (!key) return;
+    $("presetName").value = key;
+    restore(stores.presets.get(key));
+    refresh();
+  };
+  $("deletePreset").onclick = () => {
+    write("presets",[[$("presets").value,null]]);
+    $("presetName").value = "";
+    renderPresets();
+  };
+  window.onhashchange = () => {
+    restore(Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+    refresh();
+  };
+}
+
+async function boot() {
+  const remembered = storage("ghr_remember") === "1";
+  $("remember").checked = remembered;
+  const legacy = storage("ghr_token");
+  els.token.value = (remembered ? legacy : storage("ghr_token",undefined,true) || legacy) || "";
+  if (legacy && !remembered) {
+    storage("ghr_token",els.token.value,true);
+    if (storage("ghr_token",undefined,true) === els.token.value) {
+      storage("ghr_token",null);
+      $("warning").textContent = "Your previously stored token is now session-only. Use Token to remember it on this device.";
+    }
+  }
+  const hash = location.hash.slice(1) || storage("ghr_filters") || "";
+  restore(Object.fromEntries(new URLSearchParams(hash)));
+  await openLibrary();
+  renderPresets();
+  renderHidden();
+  initControls();
+  const cache = stores.cache.get("last");
+  if (cache && cache.current.key === JSON.stringify(filters())) {
+    pool = cache.pool;
+    current = cache.current;
+    model = cache.model;
+    cachedAt = cache.at;
+    render();
+  }
+  refresh();
+}
+boot();
 </script>
 </body>
 </html>
